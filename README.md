@@ -1,5 +1,5 @@
 # Labuan Efootball Champions League
-Portal demo 1v1 dengan lima tab utama: Home, Competition, LECL.tv, Fantasy dan More. Competition mengandungi Jadual & keputusan, Table dan Bracket. More mengandungi Players, Stats, Grouping dan Format Kejohanan. LECL.tv dan Fantasy ialah paparan awal.
+Portal demo 1v1 dengan empat tab utama: Home, Competition, My Fixtures dan More. Competition mengandungi Jadual & keputusan, Table dan Bracket. More mengandungi Fantasy, Players, Top Scorer, Race to Qualify, Stats, Grouping dan Format Kejohanan. LECL TV kekal tersedia secara berasingan di tv.html.
 
 - Fasa liga: 36 slot individu, 8 lawan berbeza setiap pemain, 4 di tempat sendiri dan 4 di tempat lawan; 2 lawan dari setiap balang. Penjana tempatan menghasilkan 144 padanan contoh, bukan undian sebenar.
 - 1–8 terus ke Pusingan 16; 9–24 ke play-off; 25–36 tersingkir. Semua pusingan kalah mati dari play-off hingga final guna Best of 3 ikut kemenangan: Game 1 dan 2 tanpa masa tambahan atau penalti; jika kemenangan sama, Game 3 guna masa tambahan dan penalti jika diperlukan. Pasangan bracket yang dipapar ialah contoh berseed.

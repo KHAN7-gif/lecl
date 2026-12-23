@@ -9,9 +9,10 @@ for(const file of ['data/individu.js','data/reference-uefa.js','js/engine.js','j
 }
 function show(id){location.hash='#'+id;hooks.hashchange();}
 function click(selector,dataset={}){clickHooks.click({target:{closest:s=>s===selector?{dataset}:null}});}
-assert.equal((nav.innerHTML.match(/<button/g)||[]).length,5);
-for(const text of ['Home','Competition','LECL.tv','Fantasy','More'])assert(nav.innerHTML.includes(text));
+assert.equal((nav.innerHTML.match(/<button/g)||[]).length,4);
+for(const text of ['Home','Competition','My Fixtures','More'])assert(nav.innerHTML.includes(text));
 assert.equal((main.innerHTML.match(/data-hero-go=/g)||[]).length,3);
+assert.match(main.innerHTML,/hero-organizer[^>]*>Organized by <strong>MAIDA ESPORTS<\/strong>/);
 assert(main.innerHTML.includes('Explore the league draw'));assert.equal((main.innerHTML.match(/class="strip-game"/g)||[]).length,6);
 // A stale reference script cannot replace the shared Labuan roster in Demo.
 show('matches');assert(!main.innerHTML.includes('Barcelona'));click('[data-demo-toggle]');

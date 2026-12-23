@@ -46,8 +46,7 @@ const name=id=>esc(teams.find(t=>t.id===id)?.name??id);
 const pages=[
  ['home','Home',''],
  ['matches','Competition','M5 4h14v17H5zM8 8h8m-8 4h8m-8 4h5'],
- ['tv','LECL.tv','M3 5h18v13H3zM10 8l5 3.5-5 3.5zM9 21h6'],
- ['fantasy','Fantasy','M9 4L3 7l2 5 3-1v9h8v-9l3 1 2-5-6-3M9 4c0 4 6 4 6 0'],
+ ['my-fixtures','My Fixtures','M5 5h14v16H5zM8 3v4m8-4v4M5 10h14m-11 4h3m2 0h3m-8 3h3'],
  ['more','More','M4.5 12h1m6 0h1m6 0h1']
 ];
 const icon=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
@@ -75,7 +74,7 @@ let heroIndex=0, heroPlaying=window.matchMedia?.('(prefers-reduced-motion: reduc
 function hero(){
  const slides=heroSlides.map((s,i)=>{
   const t=i===0?'h1':'h2';
-  return '<div class="hero hero-slide" role="group" aria-label="Slide '+(i+1)+' of '+heroSlides.length+': '+s.label+'"'+(i!==heroIndex?' hidden':'')+'><div class="hero-copy"><p class="overline">'+s.tag+'</p><'+t+' class="hero-title">'+s.title+'</'+t+'><p>'+s.desc+'</p><button class="btn primary" data-view="'+s.dest+'">'+s.action+'</button></div>'+s.art+'</div>';
+  return '<div class="hero hero-slide" role="group" aria-label="Slide '+(i+1)+' of '+heroSlides.length+': '+s.label+'"'+(i!==heroIndex?' hidden':'')+'><div class="hero-copy"><p class="overline">'+s.tag+'</p><'+t+' class="hero-title">'+s.title+'</'+t+'>'+(i===0?'<p class="hero-organizer">Organized by <strong>MAIDA ESPORTS</strong></p>':'')+'<p>'+s.desc+'</p><button class="btn primary" data-view="'+s.dest+'">'+s.action+'</button></div>'+s.art+'</div>';
  }).join('');
  const tabs=heroSlides.map((s,i)=>'<button type="button" class="hero-dot" data-hero-go="'+i+'" aria-label="'+s.label+'" aria-pressed="'+(heroIndex===i)+'"><span aria-hidden="true"></span></button>').join('');
  return '<section class="hero-carousel" aria-label="Labuan Efootball Champions League highlights" aria-roledescription="carousel"><div class="hero-slides" aria-live="'+(heroPlaying?'off':'polite')+'">'+slides+'</div><div class="hero-bar"><div class="hero-dots" role="group" aria-label="Choose a slide">'+tabs+'</div><div class="hero-nav"><button type="button" data-hero-step="-1" aria-label="Previous slide">‹</button><button type="button" data-hero-step="1" aria-label="Next slide">›</button><button type="button" data-hero-play aria-label="'+(heroPlaying?'Pause slideshow':'Play slideshow')+'">'+(heroPlaying?'Ⅱ':'▶')+'</button></div></div></section>';
@@ -714,7 +713,7 @@ function top8(){
  return '<div class="competition-page knockout-page">'+compHeader('top8','Competition')+tabs+'<p class="comp-subtle">'+(isDemo?'Simulated bracket and results, not an official draw.':'Winners appear once results are confirmed.')+'</p>'+rule+summary+paths+'<details class="round-details"><summary>Details: '+leftTitle+'</summary><div class="bracket">'+left.map(match).join('')+'</div></details></div>';
 }
 const moreItems=[
- ['my-fixtures','My Fixtures','M5 5h14v16H5zM8 3v4m8-4v4M5 10h14m-11 4h3m2 0h3m-8 3h3'],
+ ['fantasy','Fantasy','M9 4L3 7l2 5 3-1v9h8v-9l3 1 2-5-6-3M9 4c0 4 6 4 6 0'],
  ['players','Players','M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z'],
  ['top-scorer','Top scorer','M8 2l2 5m4 0 2-5M4 4l3 4m10 0 3-4M19 15a7 7 0 1 1-7-7 7 7 0 0 1 7 7zM12 12l.9 1.8 2 .3-1.5 1.4.3 2-1.7-.9-1.7.9.3-2-1.5-1.4 2-.3z'],
  ['race-to-qualify','Race to Qualify','M4 3v17h17M6 6l5 8 4-5 5 3M6 15l5-6 4 6 5-10'],
@@ -809,8 +808,7 @@ function myFixtures(){
   const board=row(player,personalScore(ours,theirs,null,true),true)+row(rival,'<strong class="my-league-opponent-score" aria-label="'+(played?'Opponent goals: '+theirs:'Not played')+'">'+(theirs??'–')+'</strong>',false);
   return '<li class="my-fixture-row"'+(m===next?' data-next-fixture':'')+'><div class="my-fixture-day"><strong>Matchday '+m.round+'</strong>'+(m===next?'<span class="my-next-label">Next match</span>':'')+'<small>'+(when||'Date TBC')+'</small></div><div class="my-league-board">'+board+'</div><div class="my-fixture-status my-league-meta"><small>Pot '+rival.pot+' · '+(home?'Home':'Away')+'</small><small>'+(played?(isDemo?'Demo result':'Full time'):'Not played')+'</small></div></li>';
  }).join('');
- const back='<button type="button" class="scorer-back" data-view="more" aria-label="Back to More">'+icon('M15 5l-7 7 7 7')+'</button>';
- return '<section class="scorer-page my-fixtures"><div class="scorer-heading"><div class="scorer-controls">'+back+moreMode()+'</div><h1>My Fixtures</h1><p>'+(isDemo?'Demo · Simulated results':'Labuan competition')+'</p></div><div class="my-fixtures-filters">'+controls+'</div><p class="my-fixtures-summary"><strong>'+esc(displayNickname(player))+'</strong> · '+fixtures.length+' league fixtures · '+fixtures.filter(m=>m.home===player.id).length+' home · '+fixtures.filter(m=>m.away===player.id).length+' away</p><ol class="my-fixtures-list" aria-label="Your fixtures; your score is shown first">'+rows+myKnockoutFixtures(player,knockout,nextKnockout)+'</ol></section>';
+ return '<section class="scorer-page my-fixtures"><div class="scorer-heading"><div class="scorer-controls">'+moreMode()+'</div><h1>My Fixtures</h1><p>'+(isDemo?'Demo · Simulated results':'Labuan competition')+'</p></div><div class="my-fixtures-filters">'+controls+'</div><p class="my-fixtures-summary"><strong>'+esc(displayNickname(player))+'</strong> · '+fixtures.length+' league fixtures · '+fixtures.filter(m=>m.home===player.id).length+' home · '+fixtures.filter(m=>m.away===player.id).length+' away</p><ol class="my-fixtures-list" aria-label="Your fixtures; your score is shown first">'+rows+myKnockoutFixtures(player,knockout,nextKnockout)+'</ol></section>';
 }
 function scorerIdentity(p,tag){
  return '<'+tag+' class="scorer-identity">'+playerInlineFlag(p)+playerMarks(p,false)+playerLink(p,esc(displayNickname(p)),'scorer-open')+'</'+tag+'>';
@@ -852,7 +850,7 @@ document.addEventListener('fullscreenchange',()=>{
  const button=main.querySelector('[data-lecl-fullscreen]');
  if(button)button.textContent=document.fullscreenElement?'Exit full screen':'Full screen';
 });
-const fantasy=()=>holding('Fantasy','Labuan Efootball Champions League','Fantasy is not open for entries yet.',pages[3][2]);
+const fantasy=()=>holding('Fantasy','Labuan Efootball Champions League','Fantasy is not open for entries yet.',moreItems.find(([id])=>id==='fantasy')[2]);
 const format=()=>heading('Competition Format','Demo format for 36 individual players (1v1).')+'<div class="box"><h2>League phase</h2><p>All 36 players share one table. Each faces eight different opponents: four at home and four away.</p><p>A win is worth three points, a draw one and a loss zero.</p><h2>Knockout phase</h2><p>Players ranked 1–8 go straight to the round of 16, 9–24 enter the play-offs, and 25–36 are eliminated. All knockout rounds from the play-offs to the final are Best of 3, decided by game wins. Games 1 and 2 have no extra time or penalties. If wins are level after two games, play Game 3 with extra time and penalties if needed.</p></div>';
 const renderers={home,matches,table,stats,players:playerPage,top8,grouping:groupingPage,more,tv,fantasy,format,'top-scorer':topScorer,'player-info':playerInfo,'my-fixtures':myFixtures,'race-to-qualify':raceToQualify};
 function modeNotice(){return '<div class="mode-strip"><span><strong>'+(isDemo?'DEMO MODE':'OFFICIAL VIEW')+'</strong> '+(isDemo?'Same Labuan players · simulated scores and stats.':'Sample scores are hidden. Fixtures and player slots are provisional.')+'</span><button class="btn" type="button" data-demo-toggle>'+(isDemo?'View official':'View demo')+'</button></div>';}

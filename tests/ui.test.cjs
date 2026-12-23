@@ -36,7 +36,7 @@ click('[data-demo-toggle]');
 assert.doesNotMatch(main.innerHTML,/data-race-id=/);
 
 show('home');
-show('more');assert.match(main.innerHTML,/data-view="my-fixtures"[^]*?My Fixtures/);
+show('more');assert.match(main.innerHTML,/data-view="fantasy"[^]*?Fantasy/);assert.doesNotMatch(main.innerHTML,/data-view="my-fixtures"/);assert.match(nav.innerHTML,/data-view="my-fixtures"[^]*?My Fixtures/);assert.doesNotMatch(nav.innerHTML,/data-view="(?:tv|fantasy)"/);show('fantasy');assert.match(main.innerHTML,/Fantasy is not open/);show('tv');assert.match(main.innerHTML,/lecl-tv-featured/);
 show('grouping');click('[data-draw-pot]',{drawPot:'2'});
 assert.match(main.innerHTML,/data-view="my-fixtures\/pot-2">Fixtures/);
 show('my-fixtures/pot-2');assert.match(main.innerHTML,/value="2" selected/);
@@ -99,7 +99,7 @@ show('my-fixtures/S32');
 click('[data-demo-toggle]');
 assert.doesNotMatch(main.innerHTML,/Knockout fixtures|data-my-ko-fixture=/);
 show('home');
-assert.equal((nav.innerHTML.match(/<button/g)||[]).length,5);
+assert.equal((nav.innerHTML.match(/<button/g)||[]).length,4);
 assert.match(nav.innerHTML,/<button data-view="home"><img class="nav-lcl-mark" src="assets\/lecl-emblem\.webp"/);
 assert.match(fs.readFileSync('index.html','utf8'),/rel="icon" href="assets\/lecl-icon\.png"/);
 assert.match(fs.readFileSync('index.html','utf8'),/class="brand"><img src="assets\/lecl-emblem\.webp"/);
@@ -116,7 +116,7 @@ assertLeagueBrand();
 click('[data-demo-toggle]');assertLeagueBrand();
 click('[data-demo-toggle]');assertLeagueBrand();
 
-for(const text of ['Home','Competition','LECL.tv','Fantasy','More'])assert(nav.innerHTML.includes(text));
+for(const text of ['Home','Competition','My Fixtures','More'])assert(nav.innerHTML.includes(text));
 assert.equal((main.innerHTML.match(/data-hero-go=/g)||[]).length,3);
 assert(main.innerHTML.includes('Explore the league draw'));assert.match(main.innerHTML,/Competition highlights[^]*?class="feature-league-mark" src="assets\/lecl-logo\.webp"/);assert.match(main.innerHTML,/data-view="grouping">[^]*?GROUPING/);assert.equal((main.innerHTML.match(/class="strip-game"/g)||[]).length,6);
 show('matches');assert.match(main.innerHTML,/>LABUAN<\/button>/);assert.match(main.innerHTML,/P1A1/);
