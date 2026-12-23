@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 740">
+<defs>
+ <radialGradient id="orb" cx=".22" cy=".42" r=".79"><stop stop-color="#1a4ed5"/><stop offset=".5" stop-color="#0c207e"/><stop offset=".85" stop-color="#070c46"/><stop offset="1" stop-color="#010329"/></radialGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#60eaff"/><stop offset=".33" stop-color="#688fff"/><stop offset=".68" stop-color="#8948fc"/><stop offset="1" stop-color="#25e9f7"/></linearGradient>
+ <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#1d49ea"/><stop offset="1" stop-color="#080743"/></linearGradient>
+ <clipPath id="edge"><ellipse cx="330" cy="364" rx="291" ry="343"/></clipPath>
+</defs>
+<ellipse cx="330" cy="364" rx="296" ry="347" fill="none" stroke="#227dff" stroke-width="10" opacity=".3"/>
+<ellipse cx="330" cy="364" rx="291" ry="343" fill="url(#orb)" stroke="#4196f4" stroke-width="3"/>
+<g clip-path="url(#edge)" stroke="url(#glow)" stroke-width="2.7" stroke-linejoin="round">
+ <path d="M300 57q58 77 112 143-26 83-68 147-84-1-160-30-23-69-15-149 57-67 131-111z" fill="url(#panel)"/>
+ <path d="M184 317Q101 357 85 436Q61 410 38 398M169 168Q103 180 63 254M300 57Q304 35 307 15M412 200Q473 179 541 187M344 347q26 73 21 158m0 0q-65 61-150 89-74-65-130-158m130 158q-6 59 25 122m125-211q87-20 171 16" fill="none"/>
+ <path d="M63 254q21-48 106-86-11 77 15 149-72 22-99 119-30-43-47-38-5-65 25-144zM215 594q84-28 150-89 84-20 171 16v209H242q-31-66-27-136z" fill="#172a99" fill-opacity=".42"/>
+ <path d="M77 249q28-46 80-67m40 127q64 24 139 26m86-126q-27 74-64 125m-135 271q84-27 150-89" fill="none" stroke="#71e8ff" stroke-width="1" opacity=".68"/>
+</g>
+</svg>

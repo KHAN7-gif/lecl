@@ -1,0 +1,46 @@
+const assert=require('node:assert/strict');
+const {WIDTH,HEIGHT,render,filename}=require('../js/result-poster.js');
+const model={id:'L1-1',round:1,rounds:8,score:{home:3,away:1},demo:true,details:'',mark:'emblem',organizer:'maida',players:[{name:'P1A1',pot:1,portrait:'home',logo:'crest1',badge:'fallback1',flag:{src:'labuan',label:'Labuan flag'}},{name:'P3C2',pot:3,portrait:'away',badge:'fallback3',flag:{src:'sabah',label:'Sabah flag'}}]};
+const gradient={addColorStop(){}};
+const paint=[],images=[],source=[];
+const ctx={beginPath(){},moveTo(){},lineTo(){},bezierCurveTo(){},closePath(){},arc(){},fill(){},stroke(){},fillRect(){},strokeRect(){},createLinearGradient(){return gradient;},createRadialGradient(){return gradient;},measureText(t){return {width:t.length*21};},fillText(t,x,y){paint.push({t,x,y});},drawImage(img,x,y,w,h){images.push({src:img.src,x,y,w,h});}};
+const canvas={getContext(type){assert.equal(type,'2d');return ctx;}};
+(async()=>{
+ await render(canvas,model,async src=>{source.push(src);return src?{src,width:90,height:90}:null;});
+ assert.equal(canvas.width,1080);assert.equal(canvas.height,1920);assert.equal(WIDTH/HEIGHT,9/16);
+ assert.deepEqual(source,['emblem','maida','home','labuan','crest1','fallback1','away','sabah',undefined,'fallback3']);
+ assert(images.find(x=>x.src==='emblem').h>=180);
+ assert(images.find(x=>x.src==='home').x<images.find(x=>x.src==='away').x);
+ assert(images.find(x=>x.src==='emblem').y<images.find(x=>x.src==='home').y);
+ assert(paint.find(x=>x.t==='3').y<images.find(x=>x.src==='home').y);
+ assert(images.find(x=>x.src==='labuan').y<paint.find(x=>x.t==='P1A1').y);
+ for(const item of ['LABUAN EFOOTBALL','CHAMPIONS LEAGUE','LEAGUE PHASE','MATCHDAY 1/8','MATCH RESULT','DEMO RESULT','3','1','P1A1','P3C2','ORGANIZER BY','P1A1 wins'])assert(paint.some(row=>row.t===item),item);
+ assert(images.some(x=>x.src==='crest1')&&images.some(x=>x.src==='fallback3')&&images.some(x=>x.src==='maida'));
+ assert.equal(filename(model),'lecl-matchday-1-p1a1-p3c2-demo.png');
+ await render(canvas,{...model,demo:false},async src=>({src,width:90,height:90}));
+ assert(paint.some(row=>row.t==='FULL TIME'));
+ assert.doesNotMatch(filename({...model,demo:false}),/demo/);
+ const play={...model,id:'P4',stage:'Play-off',winner:'P4D1',score:{home:1,away:2},penalties:{home:4,away:5},entries:[{home:0,away:4},{home:1,away:0},{home:2,away:2,extraTime:true}],organizer:'maida',players:[{...model.players[0],name:'P2B9',pot:2,logo:'crest2',badge:'fallback2'},{...model.players[1],name:'P4D1',pot:4,badge:'fallback4'}]};
+ paint.length=0;images.length=0;
+ await render(canvas,play,async src=>src?{src,width:90,height:90}:null);
+ for(const v of ['PLAY-OFF RESULT','SERIES WINS','GAME 3 · AET','2–2','PENALTY SHOOT-OUT','P4D1 advances','ORGANIZER BY','POT 02','POT 04'])assert(paint.some(t=>t.t===v),v);
+ const left=paint.find(x=>x.t==='4'),right=paint.find(x=>x.t==='5'),label=paint.find(x=>x.t==='PENALTY SHOOT-OUT');
+ assert(left.x<label.x&&label.x<right.x);
+ assert.equal(left.y,right.y);
+ assert(images.some(x=>x.src==='crest2')&&images.some(x=>x.src==='fallback4')&&images.some(x=>x.src==='maida'));
+ assert.equal(filename(play),'lecl-play-off-p4-p2b9-p4d1-demo.png');
+ paint.length=0;
+ await render(canvas,{...play,entries:play.entries.slice(0,2),penalties:null},async src=>src?{src,width:90,height:90}:null);
+ assert(paint.some(x=>x.t==='Not played'));
+ assert(!paint.some(x=>x.t==='PENALTY SHOOT-OUT'));
+ for(const stage of ['Round of 16','Quarter-final','Semi-final','Final']){
+  paint.length=0;
+  await render(canvas,{...play,stage},async src=>src?{src,width:90,height:90}:null);
+  assert(paint.some(x=>x.t===stage.toUpperCase()+' RESULT'));
+  assert(paint.some(x=>x.t===(stage==='Final'?'P4D1 wins the title':'P4D1 advances')));
+ }
+ paint.length=0;
+ await render(canvas,{...model,score:{home:2,away:2}},async src=>src?{src,width:90,height:90}:null);
+ assert(paint.some(x=>x.t==='DRAW'));
+ console.log('PASS: 1080 × 1920 poster layout with LECL logo, scores, players, flags and Demo label.');
+})().catch(e=>{console.error(e);process.exitCode=1;});
