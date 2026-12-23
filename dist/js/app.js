@@ -74,7 +74,7 @@ let heroIndex=0, heroPlaying=window.matchMedia?.('(prefers-reduced-motion: reduc
 function hero(){
  const slides=heroSlides.map((s,i)=>{
   const t=i===0?'h1':'h2';
-  return '<div class="hero hero-slide" role="group" aria-label="Slide '+(i+1)+' of '+heroSlides.length+': '+s.label+'"'+(i!==heroIndex?' hidden':'')+'><div class="hero-copy"><p class="overline">'+s.tag+'</p><'+t+' class="hero-title">'+s.title+'</'+t+'>'+(i===0?'<p class="hero-organizer">Organized by <strong>MAIDA ESPORTS</strong></p>':'')+'<p>'+s.desc+'</p><button class="btn primary" data-view="'+s.dest+'">'+s.action+'</button></div>'+s.art+'</div>';
+  return '<div class="hero hero-slide" role="group" aria-label="Slide '+(i+1)+' of '+heroSlides.length+': '+s.label+'"'+(i!==heroIndex?' hidden':'')+'><div class="hero-copy"><p class="overline">'+s.tag+'</p><'+t+' class="hero-title">'+s.title+'</'+t+'>'+'<p>'+s.desc+'</p><button class="btn primary" data-view="'+s.dest+'">'+s.action+'</button></div>'+s.art+'</div>';
  }).join('');
  const tabs=heroSlides.map((s,i)=>'<button type="button" class="hero-dot" data-hero-go="'+i+'" aria-label="'+s.label+'" aria-pressed="'+(heroIndex===i)+'"><span aria-hidden="true"></span></button>').join('');
  return '<section class="hero-carousel" aria-label="Labuan Efootball Champions League highlights" aria-roledescription="carousel"><div class="hero-slides" aria-live="'+(heroPlaying?'off':'polite')+'">'+slides+'</div><div class="hero-bar"><div class="hero-dots" role="group" aria-label="Choose a slide">'+tabs+'</div><div class="hero-nav"><button type="button" data-hero-step="-1" aria-label="Previous slide">‹</button><button type="button" data-hero-step="1" aria-label="Next slide">›</button><button type="button" data-hero-play aria-label="'+(heroPlaying?'Pause slideshow':'Play slideshow')+'">'+(heroPlaying?'Ⅱ':'▶')+'</button></div></div></section>';
@@ -212,7 +212,7 @@ function matches(){
   const list=games.filter(m=>m.round===r), days=new Set(list.map(m=>meta[m.id]?.date));
   return days.size===1?[...days][0]:'';
  };
- const filters=[['all','All matchdays'],...rounds.map(r=>[String(r),datestr(dayOf(r),'short')||'Matchday '+r]),...knockoutKeys.map((key,i)=>[key,stages[i]])];
+ const filters=[['all','All Matches'],...rounds.map(r=>[String(r),datestr(dayOf(r),'short')||'Matchday '+r]),...knockoutKeys.map((key,i)=>[key,stages[i]])];
  const stage=stages[knockoutKeys.indexOf(selected)];
  const roundToolbar='<div class="match-pills comp-pills" role="group" aria-label="Select a matchday or knockout round">'+filters.map(([v,label])=>{
   const ko=knockoutKeys.includes(v);
@@ -232,7 +232,7 @@ function matches(){
   const sort=b.rows.slice().sort((a,b)=>(meta[a.id]?.time||'99:99').localeCompare(meta[b.id]?.time||'99:99'));
   return '<section class="comp-day"><h2>'+esc(title)+'</h2><div class="fixture-list"><h3>League phase · Matchday '+b.round+'</h3>'+sort.map(m=>fixtureLine(m)).join('')+'</div></section>';
  }).join('');
- return '<div class="matches-page competition-page">'+compHeader('matches','Competition')+toolbar+(stage?knockoutFixtures(stage):content)+sourceNote+'</div>';
+ return '<div class="matches-page competition-page">'+compHeader('matches','Competition')+toolbar+(stage?knockoutFixtures(stage):content+(selected==='all'&&!isReference()?stages.map(knockoutFixtures).join(''):''))+sourceNote+'</div>';
 }
 function crest(t,showFlag=true){
  if(t?.pot&&/^S\d{2}$/.test(t.id))return '<span class="stand-crest roster-crest pot-'+t.pot+'">'+drawMark(t,showFlag)+'</span>';

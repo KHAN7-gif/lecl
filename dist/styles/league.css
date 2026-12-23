@@ -1116,4 +1116,4 @@ th,td{border-color:var(--ref-edge)}
 @media(max-width:500px){.race-header{padding:15px}.race-header img{width:48px;height:58px}.race-controls{align-items:start}.race-controls .control{width:100%}.race-legend{gap:5px}.race-zone{padding:6px 8px;font-size:12px}}
 
 /* Home organizer credit */
-.hero-carousel .hero-copy .hero-organizer{color:#fff;font-size:clamp(.69rem,1.8vw,.9rem);line-height:1.25;letter-spacing:.035em;margin:0 0 .68rem;font-weight:500}.hero-carousel .hero-copy .hero-organizer strong{font-weight:750}
+.tv-mode #app>header .brand .header-organizer{color:#fff;font-size:.65rem;font-weight:500;letter-spacing:.025em;line-height:1.2}

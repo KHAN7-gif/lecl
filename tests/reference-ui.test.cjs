@@ -12,7 +12,8 @@ function click(selector,dataset={}){clickHooks.click({target:{closest:s=>s===sel
 assert.equal((nav.innerHTML.match(/<button/g)||[]).length,4);
 for(const text of ['Home','Competition','My Fixtures','More'])assert(nav.innerHTML.includes(text));
 assert.equal((main.innerHTML.match(/data-hero-go=/g)||[]).length,3);
-assert.match(main.innerHTML,/hero-organizer[^>]*>Organized by <strong>MAIDA ESPORTS<\/strong>/);
+assert.doesNotMatch(main.innerHTML,/hero-organizer|Organized by MAIDA ESPORTS/);
+for(const f of ['index.html','tv.html'])assert.match(fs.readFileSync(f,'utf8'),/<header>[^]*?<small class="header-organizer">Organized by MAIDA ESPORTS<\/small>[^]*?<\/header>/);
 assert(main.innerHTML.includes('Explore the league draw'));assert.equal((main.innerHTML.match(/class="strip-game"/g)||[]).length,6);
 // A stale reference script cannot replace the shared Labuan roster in Demo.
 show('matches');assert(!main.innerHTML.includes('Barcelona'));click('[data-demo-toggle]');
