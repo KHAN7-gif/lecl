@@ -1,0 +1,33 @@
+/* LECL motion tokens. Presentation only; no layout or tournament state changes. */
+:root {
+  --lecl-motion-duration: 250ms;
+  --lecl-motion-easing: ease-out;
+  --lecl-motion-spring: cubic-bezier(.18, 1.42, .42, 1);
+  --lecl-motion-stagger: 50ms;
+  --lecl-motion-press: .96;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app :is(button, .btn, a[role="button"], select) {
+    transition-property: background-color, border-color, color, box-shadow, opacity, scale;
+    transition-duration: var(--lecl-motion-duration);
+    transition-timing-function: var(--lecl-motion-easing), var(--lecl-motion-easing), var(--lecl-motion-easing), var(--lecl-motion-easing), var(--lecl-motion-easing), var(--lecl-motion-spring);
+    transform-origin: center;
+  }
+  #app :is(button, .btn, a[role="button"]):not(:disabled):not([aria-disabled="true"]):is(:active, .lecl-pressed) {
+    scale: var(--lecl-motion-press);
+    transition-duration: 100ms;
+    transition-timing-function: var(--lecl-motion-easing);
+  }
+  .hero-dot span {
+    transition: width var(--lecl-motion-duration) var(--lecl-motion-easing), background-color var(--lecl-motion-duration) var(--lecl-motion-easing);
+  }
+  #main dialog[open]::backdrop { animation: lecl-backdrop-in 250ms ease-out; }
+  @keyframes lecl-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app :is(button, .btn, a[role="button"], select), .hero-dot span {
+    transition: none !important;
+    scale: 1 !important;
+  }
+  #main dialog[open]::backdrop { animation: none !important; }
+}
